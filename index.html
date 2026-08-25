@@ -126,8 +126,8 @@ body.page-open #main-nav {
 }
 
 /* plain, scrollable, tappable grid used instead of the physics playground for
-   reduced-motion users and small/narrow screens -- see the `useStaticLayout`
-   branch in the physics script below */
+   reduced-motion users -- see the `useStaticLayout` branch in the physics script
+   below. Mobile/small screens use the normal physics playground, just sized down. */
 .blob-field.static-layout {
   height: auto;
   min-height: 100vh;
@@ -1395,11 +1395,10 @@ window.addEventListener('popstate', () => {
     requestAnimationFrame(step);
   }
 
-  // the drag-and-collide physics playground doesn't translate to touch or to tiny
-  // viewports -- a phone can't usefully drag/fling a blob, and there isn't room for
-  // 9 of them to spread out without constant, glitchy overlap. Both reduced-motion
-  // users and small/narrow screens get a plain, static, scrollable grid instead.
-  const useStaticLayout = reduceMotion || window.innerWidth <= 700;
+  // touch maps onto the same pointer events as mouse, so the drag/collide physics
+  // works fine on mobile too -- it just needs blobs sized down to fit (handled by
+  // sizeScale above). Only reduced-motion users get the static grid instead.
+  const useStaticLayout = reduceMotion;
 
   if (!useStaticLayout) {
     requestAnimationFrame(step);
