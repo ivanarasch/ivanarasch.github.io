@@ -105,6 +105,31 @@ body.page-open #main-nav {
   overflow: hidden;
 }
 
+/* plain, scrollable, tappable grid used instead of the physics playground for
+   reduced-motion users and small/narrow screens -- see the `useStaticLayout`
+   branch in the physics script below */
+.blob-field.static-layout {
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 110px 1.25rem 3rem;
+}
+.blob-field.static-layout .blob-item {
+  position: static;
+  width: 130px;
+  height: 130px;
+}
+html.static-layout-active,
+html.static-layout-active body {
+  overflow-y: auto;
+  height: auto;
+}
+
 .blob-item {
   position: absolute;
   top: 0; left: 0;
@@ -867,9 +892,13 @@ window.addEventListener('popstate', () => {
 
   let W = field.clientWidth, H = field.clientHeight;
 
-  // scale blobs down on shorter viewports so a fixed size doesn't force them
-  // into overlap on short screens
-  const sizeScale = Math.max(0.55, Math.min(1, H / 900));
+  // scale blobs down on smaller viewports -- both width and height, whichever is
+  // tighter -- so a fixed size doesn't force them into overlap on short *or* narrow
+  // screens. Recomputed on every resize (see below), not just once at load.
+  function computeSizeScale() {
+    return Math.max(0.32, Math.min(1, Math.min(W, H) / 900));
+  }
+  let sizeScale = computeSizeScale();
 
   // each blob's resting shape (8 border-radius values: 4 horizontal, 4 vertical) --
   // 50 all round is a perfect circle; the liquid morph below pulses gently out from
@@ -905,6 +934,7 @@ window.addEventListener('popstate', () => {
     return {
       id: s.id,
       r: r,
+      baseRadiusSpec: s.r, // unscaled radius from specs -- resize recomputes r from this
       x: Math.max(r, Math.min(W - r, Math.random() * W)),
       y: Math.max(r, Math.min(H - r, Math.random() * H)),
       vx, vy,
@@ -925,7 +955,17 @@ window.addEventListener('popstate', () => {
   window.addEventListener('resize', () => {
     W = field.clientWidth;
     H = field.clientHeight;
+    sizeScale = computeSizeScale();
     blobs.forEach(b => {
+      // actually resize the blob (not just reposition it) -- without this, shrinking
+      // the window left blobs at their original size while the field shrank around
+      // them, forcing severe overlap that the collision solver couldn't resolve
+      // smoothly (rapid, glitchy re-bouncing as it fought an over-constrained layout).
+      b.r = b.baseRadiusSpec * sizeScale;
+      if (b.itemEl) {
+        b.itemEl.style.width = (b.r * 2) + 'px';
+        b.itemEl.style.height = (b.r * 2) + 'px';
+      }
       b.x = Math.max(b.r, Math.min(W - b.r, b.x));
       b.y = Math.max(b.r, Math.min(H - b.r, b.y));
     });
@@ -1246,17 +1286,25 @@ window.addEventListener('popstate', () => {
     requestAnimationFrame(step);
   }
 
-  if (!reduceMotion) {
+  // the drag-and-collide physics playground doesn't translate to touch or to tiny
+  // viewports -- a phone can't usefully drag/fling a blob, and there isn't room for
+  // 9 of them to spread out without constant, glitchy overlap. Both reduced-motion
+  // users and small/narrow screens get a plain, static, scrollable grid instead.
+  const useStaticLayout = reduceMotion || window.innerWidth <= 700;
+
+  if (!useStaticLayout) {
     requestAnimationFrame(step);
   } else {
-    // static, evenly spread layout for reduced-motion users
-    blobs.forEach((b, i) => {
-      const cols = 3, col = i % cols, row = Math.floor(i / cols);
-      b.x = (W / cols) * (col + 0.5);
-      b.y = (H / 2) * (row + 0.5);
-      if (b.itemEl) b.itemEl.style.transform = `translate(${b.x - b.r}px, ${b.y - b.r}px)`;
-      // still allow click-to-open even without motion
-      if (b.itemEl) b.itemEl.addEventListener('click', () => openPage(b.id));
+    field.classList.add('static-layout');
+    document.documentElement.classList.add('static-layout-active');
+    blobs.forEach(b => {
+      if (b.itemEl) {
+        b.itemEl.style.transform = 'none';
+        b.itemEl.style.width = '';
+        b.itemEl.style.height = '';
+        b.itemEl.addEventListener('click', () => openPage(b.id));
+      }
+      applyLiquidMorph(b, 0); // freeze one pleasant resting shape, no animation loop needed
     });
   }
 })();
