@@ -47,6 +47,26 @@ body.page-open #main-nav {
   backdrop-filter: none;
 }
 .nav-name { font-size: 14px; font-weight: 500; }
+/* hamburger toggle -- hidden on desktop, shown only in the mobile media query below */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 22px;
+  height: 16px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #333;
+  border-radius: 2px;
+}
 .nav-links {
   display: flex; gap: 2.5rem;
   font-size: 12px; color: #888;
@@ -123,6 +143,17 @@ body.page-open #main-nav {
   position: static;
   width: 130px;
   height: 130px;
+}
+/* the static grid has no drag physics, but a fully frozen shape read as lifeless --
+   this gives each one a slow, gentle breathing pulse (CSS only, no rAF loop) so it
+   still feels organic. Each blob gets its own animation-delay in JS so they don't
+   all breathe in lockstep. Respects the reduced-motion override further down. */
+@keyframes blob-breathe {
+  0%, 100% { border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%; transform: scale(1); }
+  50% { border-radius: 58% 42% 38% 62% / 55% 62% 38% 45%; transform: scale(1.035); }
+}
+.blob-field.static-layout .blob-shape {
+  animation: blob-breathe 7s ease-in-out infinite;
 }
 html.static-layout-active,
 html.static-layout-active body {
@@ -393,8 +424,52 @@ body.page-open .page-nav {
   .page-hero { padding-left: 1.5rem; padding-right: 1.5rem; }
   .page-media-section { padding-left: 1.5rem; padding-right: 1.5rem; }
   .page-nav { padding-left: 1.5rem; padding-right: 1.5rem; }
-  .nav-links { display: none; }
   .cr-row { grid-template-columns: 1fr; gap: 0.4rem; }
+
+  /* mobile nav: the pill shrinks to just the name + a hamburger, which drops down
+     a full link list instead of the desktop hover dropdowns (no hover on touch) */
+  #main-nav {
+    justify-content: space-between;
+    gap: 1.25rem;
+    width: calc(100% - 3rem);
+    max-width: 360px;
+  }
+  .nav-toggle { display: flex; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    margin-top: 12px;
+    flex-direction: column;
+    gap: 0;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+    padding: 0.5rem 0;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+  .nav-links.mobile-open { display: flex; }
+  .nav-links > li { width: 100%; }
+  .nav-links > li > a {
+    display: block;
+    padding: 0.85rem 1.25rem;
+    font-size: 14px;
+    color: #333;
+  }
+  /* on desktop these pop over on :hover; on mobile they expand inline as an
+     accordion instead (toggled by JS adding/removing .open on the <li>) */
+  .nav-links .dropdown {
+    position: static;
+    opacity: 1; visibility: visible; pointer-events: auto;
+    display: none;
+    box-shadow: none; border: none;
+    min-width: 0;
+    padding: 0 0 0.4rem 1.25rem;
+  }
+  .nav-links li.has-dropdown.open .dropdown { display: block; }
+  .nav-links .dropdown a { padding: 0.65rem 0.5rem; }
 }
 @media(prefers-reduced-motion: reduce) {
   .blob-shape { animation: none !important; }
@@ -409,7 +484,10 @@ body.page-open .page-nav {
   <div class="blob-field" id="blobField">
     <nav id="main-nav">
   <div class="nav-name">Ivana Rasch</div>
-  <ul class="nav-links">
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
     <li><a href="#" onclick="openPage('credits');return false;">Recording &amp; Mixing</a></li>
     <li class="has-dropdown">
       <a href="#" onclick="return false;">Hardware / Creative</a>
@@ -840,6 +918,37 @@ function closePage() {
   history.replaceState(null, '', window.location.pathname + window.location.search);
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closePage(); });
+
+// mobile hamburger menu: toggles the dropped-down link list, and turns the two
+// hover-based submenus (Hardware/Creative, Research) into tap-to-expand accordions
+// since touch has no hover to trigger the desktop popover with
+(function () {
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  if (!toggle || !links) return;
+
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('mobile-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  links.querySelectorAll('li.has-dropdown > a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      a.parentElement.classList.toggle('open');
+    });
+  });
+
+  // close the whole menu once a real destination is picked -- but not when the
+  // click just expanded/collapsed one of the accordion headers above
+  links.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      if (a.parentElement.classList.contains('has-dropdown')) return;
+      links.classList.remove('mobile-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
 
 // back/forward navigation: re-derive the visible page from the URL hash rather than
 // pushing new history entries (that's openPage/closePage's job on direct interaction)
@@ -1297,14 +1406,18 @@ window.addEventListener('popstate', () => {
   } else {
     field.classList.add('static-layout');
     document.documentElement.classList.add('static-layout-active');
-    blobs.forEach(b => {
+    blobs.forEach((b, i) => {
       if (b.itemEl) {
         b.itemEl.style.transform = 'none';
         b.itemEl.style.width = '';
         b.itemEl.style.height = '';
         b.itemEl.addEventListener('click', () => openPage(b.id));
       }
-      applyLiquidMorph(b, 0); // freeze one pleasant resting shape, no animation loop needed
+      // stagger each blob's breathing animation (see .blob-breathe keyframes in CSS)
+      // so the grid doesn't pulse in lockstep -- purely a CSS animation-delay offset,
+      // no JS timer involved
+      if (b.shapeEl) b.shapeEl.style.animationDelay = (i * 0.9) + 's';
+      applyLiquidMorph(b, 0); // fallback resting shape when the animation is disabled (reduced motion)
     });
   }
 })();
