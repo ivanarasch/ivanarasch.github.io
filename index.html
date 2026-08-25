@@ -149,11 +149,11 @@ body.page-open #main-nav {
    still feels organic. Each blob gets its own animation-delay in JS so they don't
    all breathe in lockstep. Respects the reduced-motion override further down. */
 @keyframes blob-breathe {
-  0%, 100% { border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%; transform: scale(1); }
-  50% { border-radius: 58% 42% 38% 62% / 55% 62% 38% 45%; transform: scale(1.035); }
+  0%, 100% { border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%; transform: scale(1) rotate(0deg); }
+  50% { border-radius: 62% 38% 32% 68% / 65% 68% 32% 35%; transform: scale(1.1) rotate(4deg); }
 }
 .blob-field.static-layout .blob-shape {
-  animation: blob-breathe 7s ease-in-out infinite;
+  animation: blob-breathe 4s ease-in-out infinite;
 }
 html.static-layout-active,
 html.static-layout-active body {
