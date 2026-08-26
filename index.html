@@ -1014,9 +1014,14 @@ window.addEventListener('popstate', () => {
 
   // scale blobs down on smaller viewports -- both width and height, whichever is
   // tighter -- so a fixed size doesn't force them into overlap on short *or* narrow
-  // screens. Recomputed on every resize (see below), not just once at load.
+  // screens. Recomputed on every resize (see below), not just once at load. Mobile
+  // gets a higher floor than short desktop windows: the field is deliberately taller
+  // than one screen there (see the mobile media query), so width is the real limit,
+  // and a slightly bigger floor reads better on a phone than the same shrink used
+  // for an oddly-short desktop browser window.
   function computeSizeScale() {
-    return Math.max(0.32, Math.min(1, Math.min(W, H) / 900));
+    const floor = W <= 700 ? 0.5 : 0.32;
+    return Math.max(floor, Math.min(1, Math.min(W, H) / 900));
   }
   let sizeScale = computeSizeScale();
 
