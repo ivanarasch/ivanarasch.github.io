@@ -429,6 +429,10 @@ body.page-open .page-nav {
   /* mobile nav: the pill shrinks to just the name + a hamburger, which drops down
      a full link list instead of the desktop hover dropdowns (no hover on touch) */
   #main-nav {
+    /* the field now scrolls (see min-height below), but the nav is positioned
+       relative to it -- fix it to the viewport instead so it stays reachable
+       the whole time instead of scrolling away with the blobs */
+    position: fixed;
     justify-content: space-between;
     gap: 1.25rem;
     width: calc(100% - 3rem);
@@ -470,6 +474,13 @@ body.page-open .page-nav {
   }
   .nav-links li.has-dropdown.open .dropdown { display: block; }
   .nav-links .dropdown a { padding: 0.65rem 0.5rem; }
+
+  /* more breathing room for the blob playground on narrow screens -- a field taller
+     than one screen gives 9 blobs more room to spread out (calmer, less collision-
+     heavy) and lets the page scroll to see the rest, instead of cramming everything
+     into a single, crowded 100vh */
+  html, body { overflow-y: auto; height: auto; }
+  .blob-field { min-height: 160vh; }
 }
 @media(prefers-reduced-motion: reduce) {
   .blob-shape { animation: none !important; }
@@ -1027,7 +1038,7 @@ window.addEventListener('popstate', () => {
   const blobs = specs.map(s => {
     const r = s.r * sizeScale;
     const angle = Math.random() * Math.PI * 2;
-    const speed = 0.8 + Math.random() * 0.45;
+    const speed = (0.8 + Math.random() * 0.45) * sizeScale;
     if (s.el === undefined) s.el = document.getElementById('item-' + s.id);
     if (s.el) {
       s.el.style.width = (r * 2) + 'px';
@@ -1065,6 +1076,8 @@ window.addEventListener('popstate', () => {
     W = field.clientWidth;
     H = field.clientHeight;
     sizeScale = computeSizeScale();
+    MAX_SPEED = BASE_MAX_SPEED * sizeScale;
+    BOOST_SPEED = BASE_BOOST_SPEED * sizeScale;
     blobs.forEach(b => {
       // actually resize the blob (not just reposition it) -- without this, shrinking
       // the window left blobs at their original size while the field shrank around
@@ -1080,8 +1093,13 @@ window.addEventListener('popstate', () => {
     });
   });
 
-  const MAX_SPEED = 1.7;
-  const BOOST_SPEED = 2.1;
+  // scaled by sizeScale so smaller (mobile) blobs move proportionally slower --
+  // otherwise the same absolute pixel speed reads as much more frantic in a small,
+  // cramped viewport than it does on a big desktop screen
+  const BASE_MAX_SPEED = 1.7;
+  const BASE_BOOST_SPEED = 2.1;
+  let MAX_SPEED = BASE_MAX_SPEED * sizeScale;
+  let BOOST_SPEED = BASE_BOOST_SPEED * sizeScale;
   const MAX_FLING_SPEED = 0.8; // cap how much a hard, fast flick can inject
 
   // the rendered blob shape (rounded-square border-radius) fills most of its square
