@@ -393,12 +393,13 @@ body.page-open .page-nav {
 /* credits table inside page */
 .cr-row {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr auto;
+  grid-template-columns: 64px 2fr 1fr 1fr auto;
   gap: 1.5rem; padding: 1rem 0;
   border-bottom: 1px solid #eee;
   font-size: 13px; align-items: center;
 }
 .cr-row:first-child { border-top: 1px solid #eee; }
+.cr-cover { width: 64px; height: 64px; object-fit: cover; border-radius: 4px; display: block; background: #f2f2f2; }
 .cr-artist { font-family: 'EB Garamond', serif; font-size: 1rem; }
 .cr-track { color: #888; font-style: italic; font-size: 12px; margin-top: 2px; }
 .cr-lbl { color: #bbb; font-size: 11px; margin-top: 2px; }
@@ -442,7 +443,9 @@ body.page-open .page-nav {
   .page-hero { padding-left: 1.5rem; padding-right: 1.5rem; }
   .page-media-section { padding-left: 1.5rem; padding-right: 1.5rem; }
   .page-nav { padding-left: 1.5rem; padding-right: 1.5rem; }
-  .cr-row { grid-template-columns: 1fr; gap: 0.4rem; }
+  .cr-row { grid-template-columns: 56px 1fr; column-gap: 1rem; row-gap: 0.4rem; }
+  .cr-row > *:not(.cr-cover) { grid-column: 2; }
+  .cr-cover { width: 56px; height: 56px; grid-row: span 4; align-self: start; }
 
   /* mobile nav: the pill shrinks to just the name + a hamburger, which drops down
      a full link list instead of the desktop hover dropdowns (no hover on touch) */
@@ -690,12 +693,15 @@ body.page-open .page-nav {
     <img class="page-img-full" src="img/credits-hero.jpg" alt="In the studio at the mixing console">
   </div>
   <div style="padding: 0 3rem 80px; max-width: 900px; margin: 0 auto;">
-    <div class="cr-row"><div><div class="cr-artist">Catherine Brennan</div><div class="cr-track">"haunted"</div><div class="cr-lbl">Second District Records</div></div><div class="cr-yr">2024</div><div style="display:flex;gap:4px;flex-wrap:wrap;"><span class="role-pill p">Recorded</span><span class="role-pill p">Mixed</span><span class="role-pill p">Co-prod.</span></div><a class="listen" href="https://open.spotify.com/track/7d0Wf3fDkalAYcDKp1fRab" target="_blank">▶ Listen</a></div>
-    <div class="cr-row"><div><div class="cr-artist">Catherine Brennan &amp; Tyler Holbrook</div><div class="cr-track">"Never Let Me Go"</div><div class="cr-lbl">Second District Records</div></div><div class="cr-yr">2024</div><div style="display:flex;gap:4px;flex-wrap:wrap;"><span class="role-pill p">Recorded</span><span class="role-pill p">Mixed</span><span class="role-pill p">Co-prod.</span></div><a class="listen" href="https://open.spotify.com/track/1VEL55QJ7DDnxSxjtWNltJ" target="_blank">▶ Listen</a></div>
-    <div class="cr-row"><div><div class="cr-artist">Ayoni</div><div class="cr-track">"Deep" — ISOLA</div><div class="cr-lbl">Def Jam Recordings / UMG</div></div><div class="cr-yr">2025</div><div><span class="role-pill s">2nd Mix Eng.</span></div><a class="listen" href="https://open.spotify.com/track/2y44DH7sBLdba68o063DUD" target="_blank">▶ Listen</a></div>
-    <div class="cr-row"><div><div class="cr-artist">Ayoni</div><div class="cr-track">"Leading Me Nowhere" — ISOLA</div><div class="cr-lbl">Def Jam Recordings / UMG</div></div><div class="cr-yr">2025</div><div><span class="role-pill s">2nd Mix Eng.</span></div><a class="listen" href="https://open.spotify.com/track/4fotFl34dyGHTl6IPo3OdO" target="_blank">▶ Listen</a></div>
-    <div class="cr-row"><div><div class="cr-artist">Ayoni</div><div class="cr-track">"The Arithmetic of Lasting" — ISOLA</div><div class="cr-lbl">Def Jam Recordings / UMG</div></div><div class="cr-yr">2025</div><div><span class="role-pill s">2nd Mix Eng.</span></div><a class="listen" href="https://open.spotify.com/track/56foxPIzZUDU8A5xP1Lsvy" target="_blank">▶ Listen</a></div>
-    <div class="cr-row"><div><div class="cr-artist">JayWood</div><div class="cr-track">LEO NEGRO (album)</div><div class="cr-lbl">Captured Tracks</div></div><div class="cr-yr">2025</div><div><span class="role-pill s">2nd Mix Eng.</span></div><a class="listen" href="https://open.spotify.com/album/1JQEd0VKbmwRTQDB8sRbmm" target="_blank">▶ Listen</a></div>
+    <div class="cr-row"><img class="cr-cover" src="img/covers/claud-meandthemusic.jpg" alt="Claud – Me and the Music cover" loading="lazy"><div><div class="cr-artist">Claud</div><div class="cr-track">Me and the Music (album)</div><div class="cr-lbl">Dead Oceans</div></div><div class="cr-yr">2026</div><div><span class="role-pill s">Asst. Eng.</span></div><a class="listen" href="https://music.apple.com/us/album/me-and-the-music/6792088456" target="_blank" rel="noopener">▶ Listen</a></div>
+    <div class="cr-row"><img class="cr-cover" src="img/covers/cathia-laoriginal.jpg" alt="Cáthia – La Original cover" loading="lazy"><div><div class="cr-artist">Cáthia</div><div class="cr-track">"La Original"</div><div class="cr-lbl">Alas Music</div></div><div class="cr-yr">2026</div><div><span class="role-pill s">Asst. Eng.</span></div><a class="listen" href="https://music.apple.com/us/album/la-original/6820997705?i=6820997707" target="_blank" rel="noopener">▶ Listen</a></div>
+    <div class="cr-row"><img class="cr-cover" src="img/covers/mrsonic-elpary.jpg" alt="Mr Sonic &amp; El Fother – EL PARY cover" loading="lazy"><div><div class="cr-artist">Mr Sonic &amp; El Fother</div><div class="cr-track">"EL PARY"</div></div><div class="cr-yr">2026</div><div><span class="role-pill s">Asst. Eng.</span></div><a class="listen" href="https://open.spotify.com/track/4NW3aLWEq20GF6IjnalrYU" target="_blank" rel="noopener">▶ Listen</a></div>
+    <div class="cr-row"><img class="cr-cover" src="img/covers/catherine-haunted.jpg" alt="Catherine Brennan – haunted cover" loading="lazy"><div><div class="cr-artist">Catherine Brennan</div><div class="cr-track">"haunted"</div><div class="cr-lbl">Second District Records</div></div><div class="cr-yr">2024</div><div style="display:flex;gap:4px;flex-wrap:wrap;"><span class="role-pill p">Recorded</span><span class="role-pill p">Mixed</span><span class="role-pill p">Co-prod.</span></div><a class="listen" href="https://open.spotify.com/track/7d0Wf3fDkalAYcDKp1fRab" target="_blank">▶ Listen</a></div>
+    <div class="cr-row"><img class="cr-cover" src="img/covers/catherine-neverletmego.jpg" alt="Catherine Brennan &amp; Tyler Holbrook – Never Let Me Go cover" loading="lazy"><div><div class="cr-artist">Catherine Brennan &amp; Tyler Holbrook</div><div class="cr-track">"Never Let Me Go"</div><div class="cr-lbl">Second District Records</div></div><div class="cr-yr">2024</div><div style="display:flex;gap:4px;flex-wrap:wrap;"><span class="role-pill p">Recorded</span><span class="role-pill p">Mixed</span><span class="role-pill p">Co-prod.</span></div><a class="listen" href="https://open.spotify.com/track/1VEL55QJ7DDnxSxjtWNltJ" target="_blank">▶ Listen</a></div>
+    <div class="cr-row"><img class="cr-cover" src="img/covers/ayoni-deep.jpg" alt="Ayoni – ISOLA cover" loading="lazy"><div><div class="cr-artist">Ayoni</div><div class="cr-track">"Deep" — ISOLA</div><div class="cr-lbl">Def Jam Recordings / UMG</div></div><div class="cr-yr">2025</div><div><span class="role-pill s">2nd Mix Eng.</span></div><a class="listen" href="https://open.spotify.com/track/2y44DH7sBLdba68o063DUD" target="_blank">▶ Listen</a></div>
+    <div class="cr-row"><img class="cr-cover" src="img/covers/ayoni-leading.jpg" alt="Ayoni – ISOLA cover" loading="lazy"><div><div class="cr-artist">Ayoni</div><div class="cr-track">"Leading Me Nowhere" — ISOLA</div><div class="cr-lbl">Def Jam Recordings / UMG</div></div><div class="cr-yr">2025</div><div><span class="role-pill s">2nd Mix Eng.</span></div><a class="listen" href="https://open.spotify.com/track/4fotFl34dyGHTl6IPo3OdO" target="_blank">▶ Listen</a></div>
+    <div class="cr-row"><img class="cr-cover" src="img/covers/ayoni-arithmetic.jpg" alt="Ayoni – ISOLA cover" loading="lazy"><div><div class="cr-artist">Ayoni</div><div class="cr-track">"The Arithmetic of Lasting" — ISOLA</div><div class="cr-lbl">Def Jam Recordings / UMG</div></div><div class="cr-yr">2025</div><div><span class="role-pill s">2nd Mix Eng.</span></div><a class="listen" href="https://open.spotify.com/track/56foxPIzZUDU8A5xP1Lsvy" target="_blank">▶ Listen</a></div>
+    <div class="cr-row"><img class="cr-cover" src="img/covers/jaywood-leonegro.jpg" alt="JayWood – LEO NEGRO cover" loading="lazy"><div><div class="cr-artist">JayWood</div><div class="cr-track">LEO NEGRO (album)</div><div class="cr-lbl">Captured Tracks</div></div><div class="cr-yr">2025</div><div><span class="role-pill s">2nd Mix Eng.</span></div><a class="listen" href="https://open.spotify.com/album/1JQEd0VKbmwRTQDB8sRbmm" target="_blank">▶ Listen</a></div>
     <p style="font-size:13px;color:#888;line-height:1.9;margin-top:3rem;">Currently Studio Assistant Engineer at The Sonic Room, Amazon Music. Studio experience at the Clive Davis Institute (NYU) and Powerstation at BerkleeNYC. Primary credits include recording, mixing, and co-production. Major label work includes 2nd mix engineer on Def Jam / UMG and Captured Tracks releases.</p>
   </div>
 </div>
