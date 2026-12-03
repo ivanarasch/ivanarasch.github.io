@@ -534,7 +534,7 @@ body.page-open .page-nav {
         <li><a href="#" onclick="openPage('lbd');return false;">Magenta RealTime (ISMIR LBD)</a></li>
         <li><a href="#" onclick="openPage('captioning');return false;">Automated Audio Captioning</a></li>
         <li><a href="#" onclick="openPage('sourceseparation');return false;">Stressing Source Separation</a></li>
-        <li><a href="#" onclick="openPage('sipsync');return false;">SipSync</a></li>
+        <li><a href="https://ivanarasch-sipsync.hf.space" target="_blank" rel="noopener">SipSync ↗</a></li>
       </ul>
     </li>
     <li><a href="mailto:raschivana@gmail.com">Contact</a></li>
@@ -815,77 +815,6 @@ body.page-open .page-nav {
   </div>
 </div>
 
-<!-- SIPSYNC -->
-<div class="project-page" id="page-sipsync">
-  <div class="page-nav">
-    <button class="back-btn" onclick="closePage()">← Back</button>
-    <span class="page-name">Ivana Rasch</span>
-  </div>
-  <div class="page-hero">
-    <div class="page-category">Research · Deep Learning for Media · 2025</div>
-    <h1 class="page-title">SipSync</h1>
-    <img class="page-img-full" src="img/sipsync-hero.jpg" alt="SipSync mood predictions for a song and the generated cocktail name">
-  </div>
-  <div class="page-body-grid">
-    <div class="page-body">
-      <p>A web app that turns any song into a cocktail recipe. Type in a song, and SipSync listens to a 30-second preview, predicts its mood, and mixes a drink to match.</p>
-      <p>We trained a mood classifier on mood/theme tags from the MTG-Jamendo dataset. Google's pretrained YAMNet model turns the audio into embeddings, and a temporal convolutional network (TCN) reads those embeddings over time to score ten moods, from Happy and Party to Sad and Melancholic.</p>
-      <p>Each mood maps to a set of flavors (Party leans citrusy and fizzy, Melancholic leans tangy and minty), and GPT-4o-mini blends the mood mix into a short recipe. The app is built with Flask and deployed on Hugging Face Spaces.</p>
-      <div class="page-tags">
-        <span class="page-tag">YAMNet</span><span class="page-tag">TCN</span><span class="page-tag">MTG-Jamendo</span><span class="page-tag">Transfer learning</span><span class="page-tag">Mood classification</span><span class="page-tag">Flask</span><span class="page-tag">OpenAI API</span>
-      </div>
-      <div class="page-links">
-        <a class="page-link-btn" href="https://ivanarasch-sipsync.hf.space" target="_blank" rel="noopener">Try it ↗</a>
-        <a class="page-link-btn" href="https://github.com/IIVIIIII/SipSync" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-    </div>
-    <div class="page-meta">
-      <div class="meta-row"><span class="meta-k">Focus</span><span class="meta-v">Music mood prediction</span></div>
-      <div class="meta-row"><span class="meta-k">Collaborators</span><span class="meta-v">Kelvin Walls</span></div>
-      <div class="meta-row"><span class="meta-k">Course</span><span class="meta-v">Deep Learning for Media</span></div>
-      <div class="meta-row"><span class="meta-k">Model</span><span class="meta-v">YAMNet embeddings + TCN</span></div>
-      <div class="meta-row"><span class="meta-k">Dataset</span><span class="meta-v">MTG-Jamendo (10 mood tags)</span></div>
-      <div class="meta-row"><span class="meta-k">Year</span><span class="meta-v">2025</span></div>
-    </div>
-  </div>
-</div>
-
-<!-- ENTROPY MIXER -->
-<div class="project-page" id="page-entropymixer">
-  <div class="page-nav">
-    <button class="back-btn" onclick="closePage()">← Back</button>
-    <span class="page-name">Ivana Rasch</span>
-  </div>
-  <div class="page-hero">
-    <div class="page-category">Hardware · Sampler / Mixer · 2024</div>
-    <h1 class="page-title">Entropy Mixer</h1>
-    <img class="page-img-full" src="img/entropymixer-hero.jpg" alt="Entropy Mixer controller">
-  </div>
-  <div class="page-body-grid">
-    <div class="page-body">
-      <p>A custom hardware sampler and mixer that takes any external audio input and lets you manipulate it live through a bank of faders, potentiometers, and a 4x4 pad, all routed through a custom PCB.</p>
-      <p>Its signature feature is a gating effect driven by an entropy pattern, inspired by Laurie Spiegel's algorithmic approach to composition — the further a knob is turned, the more entropy is introduced into the gate, pushing the sound from tightly rhythmic gating into increasingly unpredictable, chaotic territory.</p>
-      <div class="page-tags">
-        <span class="page-tag">Custom PCB</span><span class="page-tag">Sampler</span><span class="page-tag">Entropy gate</span><span class="page-tag">Live audio input</span><span class="page-tag">Hardware mixer</span>
-      </div>
-      <div class="page-links">
-        <a class="page-link-btn" href="https://masonmann.online/electronics/meap/" target="_blank" rel="noopener">MEAP Microcontroller (Mason Mann) ↗</a>
-      </div>
-    </div>
-    <div class="page-meta">
-      <div class="meta-row"><span class="meta-k">Role</span><span class="meta-v">Designer, Engineer</span></div>
-      <div class="meta-row"><span class="meta-k">Function</span><span class="meta-v">Sampler + live audio mixer</span></div>
-      <div class="meta-row"><span class="meta-k">Signature feature</span><span class="meta-v">Entropy-driven gate, after Laurie Spiegel</span></div>
-      <div class="meta-row"><span class="meta-k">Year</span><span class="meta-v">2024</span></div>
-    </div>
-  </div>
-  <div class="page-media-section">
-    <h3 class="page-media-heading">Live Performance</h3>
-    <div class="video-embed">
-      <iframe src="https://drive.google.com/file/d/1i9hyUJa4yOU5CwPOSSh097K5N2lXizXx/preview" title="Entropy Mixer live performance" allow="autoplay" allowfullscreen></iframe>
-    </div>
-  </div>
-</div>
 <!-- LBD -->
 <div class="project-page" id="page-lbd">
   <div class="page-nav">
@@ -980,7 +909,15 @@ function hidePage() {
   document.body.style.overflow = '';
   document.body.classList.remove('page-open');
 }
+// projects that open their own live site in a new tab instead of a project page
+const EXTERNAL_LINKS = {
+  sipsync: 'https://ivanarasch-sipsync.hf.space'
+};
 function openPage(id) {
+  if (EXTERNAL_LINKS[id]) {
+    window.open(EXTERNAL_LINKS[id], '_blank', 'noopener');
+    return;
+  }
   showPage(id);
   history.pushState(null, '', '#' + id);
 }
