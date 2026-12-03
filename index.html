@@ -534,6 +534,7 @@ body.page-open .page-nav {
         <li><a href="#" onclick="openPage('lbd');return false;">Magenta RealTime (ISMIR LBD)</a></li>
         <li><a href="#" onclick="openPage('captioning');return false;">Automated Audio Captioning</a></li>
         <li><a href="#" onclick="openPage('sourceseparation');return false;">Stressing Source Separation</a></li>
+        <li><a href="#" onclick="openPage('sipsync');return false;">SipSync</a></li>
       </ul>
     </li>
     <li><a href="mailto:raschivana@gmail.com">Contact</a></li>
@@ -578,6 +579,10 @@ body.page-open .page-nav {
 
     <button class="blob-item" id="item-sourceseparation" data-project="sourceseparation" style="width:268px;height:268px">
       <div class="blob-shape b9 has-photo" id="shape-sourceseparation" style="background-image:url('img/shape-sourceseparation.png'); background-size:cover; background-position:center;"></div>
+    </button>
+
+    <button class="blob-item" id="item-sipsync" data-project="sipsync" style="width:268px;height:268px">
+      <div class="blob-shape b4 has-photo" id="shape-sipsync" style="background-image:url('img/shape-sipsync.jpg'); background-size:cover; background-position:center;"></div>
     </button>
 
   </div>
@@ -691,7 +696,7 @@ body.page-open .page-nav {
     <div class="cr-row"><div><div class="cr-artist">Ayoni</div><div class="cr-track">"Leading Me Nowhere" — ISOLA</div><div class="cr-lbl">Def Jam Recordings / UMG</div></div><div class="cr-yr">2025</div><div><span class="role-pill s">2nd Mix Eng.</span></div><a class="listen" href="https://open.spotify.com/track/4fotFl34dyGHTl6IPo3OdO" target="_blank">▶ Listen</a></div>
     <div class="cr-row"><div><div class="cr-artist">Ayoni</div><div class="cr-track">"The Arithmetic of Lasting" — ISOLA</div><div class="cr-lbl">Def Jam Recordings / UMG</div></div><div class="cr-yr">2025</div><div><span class="role-pill s">2nd Mix Eng.</span></div><a class="listen" href="https://open.spotify.com/track/56foxPIzZUDU8A5xP1Lsvy" target="_blank">▶ Listen</a></div>
     <div class="cr-row"><div><div class="cr-artist">JayWood</div><div class="cr-track">LEO NEGRO (album)</div><div class="cr-lbl">Captured Tracks</div></div><div class="cr-yr">2025</div><div><span class="role-pill s">2nd Mix Eng.</span></div><a class="listen" href="https://open.spotify.com/album/1JQEd0VKbmwRTQDB8sRbmm" target="_blank">▶ Listen</a></div>
-    <p style="font-size:13px;color:#888;line-height:1.9;margin-top:3rem;">Currently Assistant Studio Engineer at The Sonic Room, Amazon Music. Studio experience at the Clive Davis Institute (NYU) and Powerstation at BerkleeNYC. Primary credits include recording, mixing, and co-production. Major label work includes 2nd mix engineer on Def Jam / UMG and Captured Tracks releases.</p>
+    <p style="font-size:13px;color:#888;line-height:1.9;margin-top:3rem;">Currently Studio Assistant Engineer at The Sonic Room, Amazon Music. Studio experience at the Clive Davis Institute (NYU) and Powerstation at BerkleeNYC. Primary credits include recording, mixing, and co-production. Major label work includes 2nd mix engineer on Def Jam / UMG and Captured Tracks releases.</p>
   </div>
 </div>
 
@@ -807,6 +812,41 @@ body.page-open .page-nav {
     </div>
     <h3 class="page-media-heading">Paper</h3>
     <iframe class="pdf-embed" src="https://drive.google.com/file/d/1115aanErWkj0POHy1NcWu2wjB7JUX2Q7/preview" title="Linguistic Melodies paper"></iframe>
+  </div>
+</div>
+
+<!-- SIPSYNC -->
+<div class="project-page" id="page-sipsync">
+  <div class="page-nav">
+    <button class="back-btn" onclick="closePage()">← Back</button>
+    <span class="page-name">Ivana Rasch</span>
+  </div>
+  <div class="page-hero">
+    <div class="page-category">Research · Deep Learning for Media · 2025</div>
+    <h1 class="page-title">SipSync</h1>
+    <img class="page-img-full" src="img/sipsync-hero.jpg" alt="SipSync mood predictions for a song and the generated cocktail name">
+  </div>
+  <div class="page-body-grid">
+    <div class="page-body">
+      <p>A web app that turns any song into a cocktail recipe. Type in a song, and SipSync listens to a 30-second preview, predicts its mood, and mixes a drink to match.</p>
+      <p>We trained a mood classifier on mood/theme tags from the MTG-Jamendo dataset. Google's pretrained YAMNet model turns the audio into embeddings, and a temporal convolutional network (TCN) reads those embeddings over time to score ten moods, from Happy and Party to Sad and Melancholic.</p>
+      <p>Each mood maps to a set of flavors (Party leans citrusy and fizzy, Melancholic leans tangy and minty), and GPT-4o-mini blends the mood mix into a short recipe. The app is built with Flask and deployed on Hugging Face Spaces.</p>
+      <div class="page-tags">
+        <span class="page-tag">YAMNet</span><span class="page-tag">TCN</span><span class="page-tag">MTG-Jamendo</span><span class="page-tag">Transfer learning</span><span class="page-tag">Mood classification</span><span class="page-tag">Flask</span><span class="page-tag">OpenAI API</span>
+      </div>
+      <div class="page-links">
+        <a class="page-link-btn" href="https://ivanarasch-sipsync.hf.space" target="_blank" rel="noopener">Try it ↗</a>
+        <a class="page-link-btn" href="https://github.com/IIVIIIII/SipSync" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="page-meta">
+      <div class="meta-row"><span class="meta-k">Focus</span><span class="meta-v">Music mood prediction</span></div>
+      <div class="meta-row"><span class="meta-k">Collaborators</span><span class="meta-v">Kelvin Walls</span></div>
+      <div class="meta-row"><span class="meta-k">Course</span><span class="meta-v">Deep Learning for Media</span></div>
+      <div class="meta-row"><span class="meta-k">Model</span><span class="meta-v">YAMNet embeddings + TCN</span></div>
+      <div class="meta-row"><span class="meta-k">Dataset</span><span class="meta-v">MTG-Jamendo (10 mood tags)</span></div>
+      <div class="meta-row"><span class="meta-k">Year</span><span class="meta-v">2025</span></div>
+    </div>
   </div>
 </div>
 
@@ -1027,7 +1067,8 @@ window.addEventListener('popstate', () => {
     { id: 'credits', r: 134 },
     { id: 'lbd', r: 134 },
     { id: 'captioning', r: 134 },
-    { id: 'sourceseparation', r: 134 }
+    { id: 'sourceseparation', r: 134 },
+    { id: 'sipsync', r: 134 }
   ];
 
   let W = field.clientWidth, H = field.clientHeight;
@@ -1057,7 +1098,8 @@ window.addEventListener('popstate', () => {
     credits:         [50, 50, 50, 50, 50, 50, 50, 50],
     lbd:             [50, 50, 50, 50, 50, 50, 50, 50],
     captioning:      [50, 50, 50, 50, 50, 50, 50, 50],
-    sourceseparation:[50, 50, 50, 50, 50, 50, 50, 50]
+    sourceseparation:[50, 50, 50, 50, 50, 50, 50, 50],
+    sipsync:         [50, 50, 50, 50, 50, 50, 50, 50]
   };
 
   const blobs = specs.map(s => {
