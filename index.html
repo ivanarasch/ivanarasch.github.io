@@ -1059,9 +1059,20 @@ window.addEventListener('popstate', () => {
   // than one screen there (see the mobile media query), so width is the real limit,
   // and a slightly bigger floor reads better on a phone than the same shrink used
   // for an oddly-short desktop browser window.
+  // the side-length rule above isn't enough on its own: crowding depends on the
+  // field's *area*, and on medium windows (e.g. ~800x600) the blobs ended up filling
+  // ~80% of it. Blobs that can't all fit get shoved apart every frame and keep
+  // re-colliding at top speed (the frantic bouncing after a resize). So also cap the
+  // scale so the blobs' collision footprint never covers more than MAX_DENSITY of
+  // the field -- this cap wins over the legibility floor when the two disagree.
+  const MAX_DENSITY = 0.4;
+  const FOOTPRINT_PAD = 1.2; // keep in sync with COLLISION_PAD below
+  const FULL_SIZE_AREA = specs.reduce((sum, s) => sum + Math.PI * (s.r * FOOTPRINT_PAD) ** 2, 0);
   function computeSizeScale() {
     const floor = W <= 700 ? 0.5 : 0.32;
-    return Math.max(floor, Math.min(1, Math.min(W, H) / 900));
+    const sideScale = Math.max(floor, Math.min(1, Math.min(W, H) / 900));
+    const areaScale = Math.sqrt((MAX_DENSITY * W * H) / FULL_SIZE_AREA);
+    return Math.min(sideScale, areaScale);
   }
   let sizeScale = computeSizeScale();
 
@@ -1124,6 +1135,7 @@ window.addEventListener('popstate', () => {
     sizeScale = computeSizeScale();
     MAX_SPEED = BASE_MAX_SPEED * sizeScale;
     BOOST_SPEED = BASE_BOOST_SPEED * sizeScale;
+    MIN_SPEED = BASE_MIN_SPEED * sizeScale;
     blobs.forEach(b => {
       // actually resize the blob (not just reposition it) -- without this, shrinking
       // the window left blobs at their original size while the field shrank around
@@ -1146,6 +1158,11 @@ window.addEventListener('popstate', () => {
   const BASE_BOOST_SPEED = 2.1;
   let MAX_SPEED = BASE_MAX_SPEED * sizeScale;
   let BOOST_SPEED = BASE_BOOST_SPEED * sizeScale;
+  // floor on drifting speed: with the field no longer overcrowded, there are far fewer
+  // collisions to keep re-energizing the blobs, so light damping alone would slowly
+  // coast them to a near-stop. The wander target is nudged back up to this speed.
+  const BASE_MIN_SPEED = 0.75;
+  let MIN_SPEED = BASE_MIN_SPEED * sizeScale;
   const MAX_FLING_SPEED = 0.8; // cap how much a hard, fast flick can inject
 
   // the rendered blob shape (rounded-square border-radius) fills most of its square
@@ -1410,6 +1427,20 @@ window.addEventListener('popstate', () => {
       if (targetSpeed > cap) {
         b.vTargetX = (b.vTargetX / targetSpeed) * cap;
         b.vTargetY = (b.vTargetY / targetSpeed) * cap;
+      }
+      // ease a too-slow blob back up toward MIN_SPEED along its current heading. This
+      // acts on the real velocity (not the target): the collision pass resyncs the
+      // target to vx/vy at the start of every frame, which would erase a target-only floor.
+      const realSpeed = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+      if (realSpeed < MIN_SPEED) {
+        if (realSpeed < 0.0001) {
+          const ang = Math.random() * Math.PI * 2;
+          b.vx = Math.cos(ang) * 0.01; b.vy = Math.sin(ang) * 0.01;
+        } else {
+          const k = 1 + 0.03 * (MIN_SPEED / realSpeed - 1);
+          b.vx *= k; b.vy *= k;
+        }
+        b.vTargetX = b.vx; b.vTargetY = b.vy;
       }
 
       // ease speed down as the cursor gets close, so blobs feel calmer
