@@ -91,6 +91,8 @@ body.page-open #main-nav {
   list-style: none; letter-spacing: 0.04em;
 }
 .nav-links a:hover { color: #111; }
+/* small windows: tighter spacing so the whole menu still fits in the pill */
+@media (min-width: 781px) and (max-width: 900px) { #main-nav, .nav-links { gap: 1.4rem; } }
 .nav-links li.has-dropdown { position: relative; }
 .nav-links .dropdown {
   display: block;
@@ -540,6 +542,7 @@ body.page-open .page-nav {
         <li><a href="https://ivanarasch-sipsync.hf.space" target="_blank" rel="noopener">SipSync ↗</a></li>
       </ul>
     </li>
+    <li><a href="https://ivanarasch.github.io/heard/#/u/ivanarasch" target="_blank" rel="noopener">Heard ↗</a></li>
     <li><a href="mailto:raschivana@gmail.com">Contact</a></li>
     <li><a href="https://github.com/ivanarasch" target="_blank">GitHub</a></li>
   </ul>
@@ -586,6 +589,10 @@ body.page-open .page-nav {
 
     <button class="blob-item" id="item-sipsync" data-project="sipsync" style="width:268px;height:268px">
       <div class="blob-shape b4 has-photo" id="shape-sipsync" style="background-image:url('img/shape-sipsync.jpg'); background-size:cover; background-position:center;"></div>
+    </button>
+
+    <button class="blob-item" id="item-heard" data-project="heard" aria-label="Heard, my wall of albums" style="width:268px;height:268px">
+      <div class="blob-shape b2 has-photo" id="shape-heard" style="background-image:url('img/shape-heard.jpg'); background-size:cover; background-position:center;"></div>
     </button>
 
   </div>
@@ -953,7 +960,8 @@ function hidePage() {
 }
 // projects that open their own live site in a new tab instead of a project page
 const EXTERNAL_LINKS = {
-  sipsync: 'https://ivanarasch-sipsync.hf.space'
+  sipsync: 'https://ivanarasch-sipsync.hf.space',
+  heard: 'https://ivanarasch.github.io/heard/#/u/ivanarasch'
 };
 function openPage(id) {
   if (EXTERNAL_LINKS[id]) {
@@ -1047,7 +1055,8 @@ window.addEventListener('popstate', () => {
     { id: 'lbd', r: 134 },
     { id: 'captioning', r: 134 },
     { id: 'sourceseparation', r: 134 },
-    { id: 'sipsync', r: 134 }
+    { id: 'sipsync', r: 134 },
+    { id: 'heard', r: 134 }
   ];
 
   let W = field.clientWidth, H = field.clientHeight;
@@ -1089,7 +1098,8 @@ window.addEventListener('popstate', () => {
     lbd:             [50, 50, 50, 50, 50, 50, 50, 50],
     captioning:      [50, 50, 50, 50, 50, 50, 50, 50],
     sourceseparation:[50, 50, 50, 50, 50, 50, 50, 50],
-    sipsync:         [50, 50, 50, 50, 50, 50, 50, 50]
+    sipsync:         [50, 50, 50, 50, 50, 50, 50, 50],
+    heard:           [50, 50, 50, 50, 50, 50, 50, 50]
   };
 
   const blobs = specs.map(s => {
